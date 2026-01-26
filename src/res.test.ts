@@ -13,7 +13,7 @@ describe('res(ok/err)', () => {
   });
 
   it('res: ok case', () => {
-    const fn = (): Res<string, Error> => ok('ok');
+    const fn = (): Res<string> => ok('ok');
     const [val, error] = fn();
 
     if (error) {
@@ -25,7 +25,7 @@ describe('res(ok/err)', () => {
   });
 
   it('res: err case', () => {
-    const fn = (): Res<string, Error> => err(new Error('error'));
+    const fn = (): Res<string> => err(new Error('error'));
     const [_, error] = fn();
 
     if (!error) {

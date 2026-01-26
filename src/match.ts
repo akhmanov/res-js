@@ -1,11 +1,11 @@
 import type { Res } from './res';
 
-interface Match<T, E, O> {
+interface Match<T, O> {
   ok: (ok: T) => O;
-  err: (err: E) => O;
+  err: (err: Error) => O;
 }
 
-export function match<T, E extends {}, O>(res: Res<T, E>, match: Match<T, E, O>): O {
+export function match<T, O>(res: Res<T>, match: Match<T, O>): O {
   const [ok, err] = res;
-  return err !== null ? match.err(err) : match.ok(ok as T);
+  return err !== null ? match.err(err) : match.ok(ok);
 }
