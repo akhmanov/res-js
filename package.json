@@ -1,7 +1,7 @@
 {
   "name": "@axman/res",
   "author": "akhmanov",
-  "version": "0.0.5",
+  "version": "0.0.7",
   "description": "Go style Result for TypeScript",
   "license": "MIT",
   "private": false,
